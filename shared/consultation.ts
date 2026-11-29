@@ -1,3 +1,4 @@
+import type { TreatmentConsentRecord } from "./treatmentConsent.js";
 export const CONSULTATION_VERSION = "2026-10-v2";
 export type HealthAnswer = "yes" | "no" | "unsure";
 export type ConsultationStatus =
@@ -134,6 +135,7 @@ export interface HealthParticipant {
   ageConfirmed: boolean;
   dataConsent: boolean;
   accuracyConfirmed: boolean;
+  treatmentAcknowledgements?: { serviceId: string; version: string }[];
 }
 export interface ConsultationInput {
   version: string;
@@ -155,6 +157,7 @@ export interface PrivateConsultation {
     checkedBy: string;
     healthChangesReviewed: true;
     treatmentConsentObtained: true;
+    treatmentConsents?: TreatmentConsentRecord[];
   }[];
 }
 export const blankParticipant = (): HealthParticipant => ({

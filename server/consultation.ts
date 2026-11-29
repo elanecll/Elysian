@@ -8,6 +8,11 @@ import {
   guestCount,
   type PrivateConsultation,
 } from "../shared/consultation.js";
+import {
+  requiredTreatmentConsents,
+  TREATMENT_CONSENT_VERSION,
+  type TreatmentConsentRecord,
+} from "../shared/treatmentConsent.js";
 export const consultationSchema = z
   .object({
     version: z.literal(CONSULTATION_VERSION),
@@ -28,6 +33,17 @@ export const consultationSchema = z
             ageConfirmed: z.literal(true),
             dataConsent: z.literal(true),
             accuracyConfirmed: z.literal(true),
+            treatmentAcknowledgements: z
+              .array(
+                z
+                  .object({
+                    serviceId: z.string().max(80),
+                    version: z.literal(TREATMENT_CONSENT_VERSION),
+                  })
+                  .strict(),
+              )
+              .max(2)
+              .optional(),
           })
           .strict(),
       )
@@ -41,10 +57,19 @@ export function validateConsultation(
   custom: boolean,
 ) {
   const questions = healthQuestions(ids, custom);
+  const required = requiredTreatmentConsents(ids);
   return (
     input.participants.length === guestCount(ids) &&
     input.participants.every(
       (p) =>
+        (p.treatmentAcknowledgements ?? []).length === required.length &&
+        required.every((c) =>
+          p.treatmentAcknowledgements?.some(
+            (a) =>
+              a.serviceId === c.serviceId &&
+              a.version === TREATMENT_CONSENT_VERSION,
+          ),
+        ) &&
         Object.keys(p.answers).length === questions.length &&
         questions.every((q) => {
           const a = p.answers[q.id];
@@ -52,6 +77,76 @@ export function validateConsultation(
             a && (a.answer === "no" ? a.details === "" : a.details.length >= 2)
           );
         }),
+    )
+  );
+}
+
+const consentPlan = {
+  serviceId: z.string().max(80),
+  version: z.literal(TREATMENT_CONSENT_VERSION),
+  participantName: z.string().trim().min(2).max(120),
+  area: z.string().trim().min(2).max(300),
+  deviceOrPeel: z.string().trim().min(2).max(500),
+  products: z.string().trim().min(2).max(500),
+  individualAdvice: z.string().trim().min(2).max(1500),
+};
+export const dayOfConsentSchema = z
+  .object({
+    healthChangesReviewed: z.literal(true),
+    treatmentConsentObtained: z.literal(true),
+    treatmentConsents: z
+      .array(
+        z.discriminatedUnion("method", [
+          z
+            .object({
+              ...consentPlan,
+              method: z.literal("online"),
+              signature: z.string().trim().min(2).max(120),
+              understood: z.literal(true),
+              questionsAnswered: z.literal(true),
+              aftercareReceived: z.literal(true),
+              voluntary: z.literal(true),
+            })
+            .strict(),
+          z
+            .object({
+              ...consentPlan,
+              method: z.literal("paper"),
+              reference: z.string().trim().min(2).max(300),
+              paperConsentWitnessed: z.literal(true),
+            })
+            .strict(),
+        ]),
+      )
+      .max(4)
+      .optional(),
+  })
+  .strict();
+
+export function validDayOfConsents(
+  entries: TreatmentConsentRecord[] = [],
+  ids: string[],
+  names: string[],
+) {
+  const required = requiredTreatmentConsents(ids);
+  const normalise = (name: string) =>
+    name.trim().replace(/\s+/g, " ").toLowerCase();
+  return (
+    entries.length === required.length * names.length &&
+    names.every((name) =>
+      required.every((c) => {
+        const matching = entries.filter(
+          (e) =>
+            e.serviceId === c.serviceId &&
+            normalise(e.participantName) === normalise(name),
+        );
+        return (
+          matching.length === 1 &&
+          matching[0].version === TREATMENT_CONSENT_VERSION &&
+          (matching[0].method === "paper" ||
+            normalise(matching[0].signature) === normalise(name))
+        );
+      }),
     )
   );
 }

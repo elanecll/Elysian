@@ -1233,7 +1233,7 @@ test("a lost approval response freezes its quote until an identical retry succee
 });
 
 test("coming-soon treatments cannot be booked directly, as add-ons or in facial bundles", () => {
-  for (const id of ["clinicare-microneedling", "clinicare-dermaplane"]) {
+  for (const id of ["clinicare-dermaplane"]) {
     const selection = { serviceId: id, optionIndex: 0 };
     assert.throws(
       () => bookingQuote({ ...booking(), treatments: [selection] }),

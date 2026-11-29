@@ -9,6 +9,11 @@ import {
   type HealthAnswer,
 } from "../../shared/consultation";
 import { Field, inputClass } from "./PaymentUI";
+import {
+  requiredTreatmentConsents,
+  TREATMENT_CONSENT_VERSION,
+} from "../../shared/treatmentConsent";
+import { TreatmentConsentInformation } from "./TreatmentConsentInformation";
 
 export function HealthScreening({
   serviceIds,
@@ -24,6 +29,7 @@ export function HealthScreening({
   const signature = JSON.stringify([serviceIds, custom]);
   const questions = healthQuestions(serviceIds, custom);
   const count = guestCount(serviceIds);
+  const consentDocs = requiredTreatmentConsents(serviceIds);
   useEffect(() => {
     onChange({
       version: CONSULTATION_VERSION,
@@ -34,6 +40,7 @@ export function HealthScreening({
           ageConfirmed: false,
           accuracyConfirmed: false,
           dataConsent: false,
+          treatmentAcknowledgements: [],
           answers: Object.fromEntries(
             questions.map((q) => [
               q.id,
@@ -184,6 +191,63 @@ export function HealthScreening({
                 </div>
               );
             })}
+            {consentDocs.map((doc) => (
+              <div
+                key={doc.serviceId}
+                className="space-y-3 rounded-xl border border-[#D6C3A3] p-4"
+              >
+                <h4 className="font-display text-lg">
+                  {doc.title}: information and consent
+                </h4>
+                <p className="text-sm font-medium">
+                  Read this before booking. Your therapist will discuss your
+                  individual plan and confirm your final consent with you before
+                  treatment.
+                </p>
+                <details>
+                  <summary className="cursor-pointer text-sm font-medium underline">
+                    Read treatment information
+                  </summary>
+                  <div className="mt-3">
+                    <TreatmentConsentInformation serviceId={doc.serviceId} />
+                  </div>
+                </details>
+                <label className="flex items-start gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    className="mt-1 shrink-0"
+                    required
+                    checked={
+                      !!p.treatmentAcknowledgements?.some(
+                        (a) =>
+                          a.serviceId === doc.serviceId &&
+                          a.version === TREATMENT_CONSENT_VERSION,
+                      )
+                    }
+                    onChange={(e) =>
+                      update(index, {
+                        treatmentAcknowledgements: [
+                          ...(p.treatmentAcknowledgements ?? []).filter(
+                            (a) => a.serviceId !== doc.serviceId,
+                          ),
+                          ...(e.target.checked
+                            ? [
+                                {
+                                  serviceId: doc.serviceId,
+                                  version: TREATMENT_CONSENT_VERSION,
+                                },
+                              ]
+                            : []),
+                        ],
+                      })
+                    }
+                  />
+                  I have read the {doc.title} information. I understand that
+                  booking and payment do not replace my consultation or final
+                  treatment consent.
+                </label>
+              </div>
+            ))}
             <label className="flex items-start gap-3 text-sm">
               <input
                 className="mt-1 shrink-0"

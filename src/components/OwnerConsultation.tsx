@@ -8,6 +8,14 @@ import {
 import { londonDate, type PaymentRecord } from "../../shared/payments";
 import { api, ApiError } from "../data/paymentApi";
 import { buttonClass, ErrorMessage, Field, inputClass } from "./PaymentUI";
+import { requiredTreatmentConsents } from "../../shared/treatmentConsent";
+import {
+  OwnerTreatmentConsent,
+  consentDrafts,
+  consentDraftReady,
+  consentPayload,
+  type ConsentDraft,
+} from "./OwnerTreatmentConsent";
 
 export function OwnerConsultation({
   record,
@@ -28,10 +36,14 @@ export function OwnerConsultation({
   const [dayHealth, setDayHealth] = useState(false);
   const [dayConsent, setDayConsent] = useState(false);
   const [reload, setReload] = useState(0);
+  const [treatmentConsentDrafts, setTreatmentConsentDrafts] = useState<
+    ConsentDraft[]
+  >([]);
   useEffect(() => {
     setConsultation(null);
     setDayHealth(false);
     setDayConsent(false);
+    setTreatmentConsentDrafts([]);
     setError("");
     if (!open) return;
     const controller = new AbortController();
@@ -41,7 +53,17 @@ export function OwnerConsultation({
       { signal: controller.signal },
     )
       .then((r) => {
-        if (!controller.signal.aborted) setConsultation(r.consultation);
+        if (!controller.signal.aborted) {
+          setConsultation(r.consultation);
+          setTreatmentConsentDrafts(
+            consentDrafts(
+              record.items.map((i) => i.id),
+              r.consultation.input?.participants.map((p) => p.name) ?? [
+                record.customer.name,
+              ],
+            ),
+          );
+        }
       })
       .catch((e) => {
         if (!controller.signal.aborted) {
@@ -63,6 +85,7 @@ export function OwnerConsultation({
           ? {
               healthChangesReviewed: dayHealth,
               treatmentConsentObtained: dayConsent,
+              treatmentConsents: treatmentConsentDrafts.map(consentPayload),
             }
           : {
               status: consultation.status,
@@ -165,6 +188,19 @@ export function OwnerConsultation({
                 </div>
               ))}
               <p className="text-xs">
+                {requiredTreatmentConsents(record.items.map((i) => i.id)).map(
+                  (doc) => (
+                    <span key={doc.serviceId} className="mb-1 block">
+                      {doc.title} information acknowledged:{" "}
+                      {p.treatmentAcknowledgements?.some(
+                        (a) => a.serviceId === doc.serviceId,
+                      )
+                        ? "Yes"
+                        : "Not recorded at booking - discuss before treatment"}
+                      .
+                    </span>
+                  ),
+                )}
                 Explicit health-data consent and accuracy confirmation recorded
                 at submission:{" "}
                 {new Date(consultation.submittedAt!).toLocaleString("en-GB")}.
@@ -273,6 +309,16 @@ export function OwnerConsultation({
           )}
           <div className="space-y-3 border-t border-[#D6C3A3] pt-4">
             <h4 className="font-medium">Day-of-treatment check</h4>
+            {requiredTreatmentConsents(record.items.map((i) => i.id)).length >
+              0 &&
+              !consultation.dayOfChecks?.some(
+                (c) => c.date === londonDate(),
+              ) && (
+                <OwnerTreatmentConsent
+                  value={treatmentConsentDrafts}
+                  onChange={setTreatmentConsentDrafts}
+                />
+              )}
             <label className="flex items-start gap-2 text-sm">
               <input
                 type="checkbox"
@@ -297,14 +343,23 @@ export function OwnerConsultation({
               onClick={() => save(true)}
               disabled={
                 busy ||
+                consultation.dayOfChecks?.some(
+                  (c) => c.date === londonDate(),
+                ) ||
                 !dayHealth ||
                 !dayConsent ||
+                (!consultation.dayOfChecks?.some(
+                  (c) => c.date === londonDate(),
+                ) &&
+                  !treatmentConsentDrafts.every(consentDraftReady)) ||
                 !record.paidPence ||
                 record.date! > londonDate() ||
                 !["confirmed", "completed"].includes(record.status)
               }
             >
-              Record today's check & consent
+              {consultation.dayOfChecks?.some((c) => c.date === londonDate())
+                ? "Today's check & consent already recorded"
+                : "Record today's check & consent"}
             </button>
             <p className="text-xs">
               Available from the appointment date for confirmed bookings.
@@ -312,10 +367,50 @@ export function OwnerConsultation({
               records.
             </p>
             {consultation.dayOfChecks?.map((c) => (
-              <p key={c.date} className="text-xs">
-                {c.date}: health changes and consent checked by {c.checkedBy} at{" "}
-                {new Date(c.checkedAt).toLocaleTimeString("en-GB")}.
-              </p>
+              <div
+                key={c.date}
+                className="space-y-2 rounded-lg bg-white p-3 text-xs"
+              >
+                <p>
+                  {c.date}: health changes and consent checked by {c.checkedBy}{" "}
+                  at {new Date(c.checkedAt).toLocaleTimeString("en-GB")}.
+                </p>
+                {c.treatmentConsents?.map((signed, i) => (
+                  <details key={i}>
+                    <summary className="cursor-pointer underline">
+                      {requiredTreatmentConsents([signed.serviceId])[0]
+                        ?.title ?? signed.serviceId}{" "}
+                      - {signed.participantName} -{" "}
+                      {signed.method === "paper"
+                        ? "signed paper"
+                        : "signed online"}
+                    </summary>
+                    <div className="mt-2 space-y-1 whitespace-pre-wrap break-words">
+                      <p>Form version: {signed.version}</p>
+                      <p>Area: {signed.area}</p>
+                      <p>Device / peel: {signed.deviceOrPeel}</p>
+                      <p>Products: {signed.products}</p>
+                      <p>
+                        Individual discussion / aftercare:{" "}
+                        {signed.individualAdvice}
+                      </p>
+                      <p>
+                        {signed.method === "paper"
+                          ? `Private paper reference: ${signed.reference}`
+                          : `Customer signature: ${signed.signature}. Treatment understanding, questions, written aftercare and voluntary consent confirmed.`}
+                      </p>
+                      {signed.informationSnapshot && (
+                        <details>
+                          <summary className="cursor-pointer underline">
+                            Information and declarations saved with this consent
+                          </summary>
+                          <p className="mt-2">{signed.informationSnapshot}</p>
+                        </details>
+                      )}
+                    </div>
+                  </details>
+                ))}
+              </div>
             ))}
           </div>
         </fieldset>

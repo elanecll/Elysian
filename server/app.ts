@@ -44,6 +44,10 @@ import {
   migrateDiary,
 } from "./calendar.js";
 import { shiftDate } from "../shared/calendar.js";
+import {
+  requiredTreatmentConsents,
+  CONSENT_DECLARATIONS,
+} from "../shared/treatmentConsent.js";
 import { reviewSchema, reviewTreatment } from "./reviews.js";
 import type { ClientReview } from "../shared/reviews.js";
 import { exclusive } from "./storage.js";
@@ -64,6 +68,8 @@ import {
   getConsultation,
   saveConsultation,
   validateConsultation,
+  dayOfConsentSchema,
+  validDayOfConsents,
 } from "./consultation.js";
 import {
   londonDate,
@@ -1563,12 +1569,7 @@ export function createApp(
     "/api/owner/records/:id/consultation/day-of-check",
     authenticate,
     route(async (req, res) => {
-      z.object({
-        healthChangesReviewed: z.literal(true),
-        treatmentConsentObtained: z.literal(true),
-      })
-        .strict()
-        .parse(req.body);
+      const consentInput = dayOfConsentSchema.parse(req.body);
       await locked(
         req.params.id,
         async () =>
@@ -1592,6 +1593,19 @@ export function createApp(
                 "Complete the private consultation first.",
               );
             const date = londonDate();
+            if (
+              !validDayOfConsents(
+                consentInput.treatmentConsents,
+                record.items.map((i) => i.id),
+                consultation.input?.participants.map((p) => p.name) ?? [
+                  record.customer.name,
+                ],
+              )
+            )
+              throw new HttpError(
+                400,
+                "Complete a separate treatment consent for every applicable treatment and guest. The online signature must match the guest's full name.",
+              );
             if (!consultation.dayOfChecks?.some((c) => c.date === date)) {
               consultation.dayOfChecks = [
                 ...(consultation.dayOfChecks ?? []),
@@ -1601,6 +1615,26 @@ export function createApp(
                   checkedBy: config.ownerUsername!,
                   healthChangesReviewed: true,
                   treatmentConsentObtained: true,
+                  treatmentConsents: consentInput.treatmentConsents?.map(
+                    (signed) => {
+                      const doc = requiredTreatmentConsents([
+                        signed.serviceId,
+                      ])[0];
+                      return {
+                        ...signed,
+                        informationSnapshot: [
+                          doc.title,
+                          doc.overview,
+                          doc.effects,
+                          doc.risks,
+                          doc.disclosures,
+                          doc.aftercare,
+                          "You may choose another suitable option or no treatment, ask questions and withdraw consent.",
+                          ...CONSENT_DECLARATIONS.map((d) => d[1]),
+                        ].join("\n\n"),
+                      };
+                    },
+                  ),
                 },
               ];
               await saveConsultation(store, record.id, consultation);

@@ -12,6 +12,7 @@ import { getConsultation } from "../server/consultation";
 import { londonDate, type BookingRequest } from "../shared/payments";
 import { shiftDate } from "../shared/calendar";
 import { testConsultation } from "./consultation-fixture";
+import { TREATMENT_CONSENT_VERSION } from "../shared/treatmentConsent";
 const origin = "http://localhost:3000";
 const stores: Store[] = [];
 const dirs: string[] = [];
@@ -255,7 +256,7 @@ test("flagged answers remain unpaid and require authenticated consultation appro
 });
 test("coming-soon treatments never create appointment requests or Stripe sessions", async () => {
   const f = setup();
-  for (const id of ["clinicare-microneedling", "clinicare-dermaplane"]) {
+  for (const id of ["clinicare-dermaplane"]) {
     const response = await f.submit(body([id])).expect(400);
     assert.match(response.body.error, /coming soon/);
   }
@@ -444,4 +445,138 @@ test("legacy bookings need a documented private consultation; paid receipts neve
   }).expect(200);
   assert.equal((await getConsultation(f.store, id))!.dayOfChecks!.length, 1);
   await complete().expect(200);
+});
+
+test("only microneedling and chemical peeling require their own current information acknowledgement", async () => {
+  for (const id of ["clinicare-microneedling", "cliniccare-chemical-peeling"]) {
+    const f = setup();
+    const value = body([id]);
+    value.consultation.participants[0].treatmentAcknowledgements = [];
+    await f.submit(value).expect(400);
+    assert.equal(f.store.list().length, 0);
+    value.consultation = testConsultation([id]);
+    await f.submit(value).expect(201);
+  }
+});
+
+test("specialist consent requires a matching customer signature and keeps its full wording private", async () => {
+  const f = setup();
+  const value = body(["clinicare-microneedling"]);
+  const created = await f.submit(value).expect(201);
+  const id = created.body.receipt.id;
+  const cookie = await f.login();
+  await f.review(id, cookie).expect(200);
+  f.store.save({
+    ...f.store.get(id)!,
+    date: londonDate(),
+    status: "confirmed",
+    paidPence: 4000,
+    paymentStatus: "paid",
+  });
+  const day = (extra = {}) =>
+    f
+      .post(`/owner/records/${id}/consultation/day-of-check`)
+      .set("Cookie", cookie)
+      .send({
+        healthChangesReviewed: true,
+        treatmentConsentObtained: true,
+        ...extra,
+      });
+  await day().expect(400);
+  const signed = {
+    serviceId: "clinicare-microneedling",
+    version: TREATMENT_CONSENT_VERSION,
+    participantName: "Fixture Guest 1",
+    method: "online",
+    area: "Face",
+    deviceOrPeel: "Fixture device, individual settings recorded",
+    products: "Fixture product",
+    individualAdvice:
+      "Individual risks, alternatives, recovery and written aftercare discussed",
+    signature: "Fixture Guest 1",
+    understood: true,
+    questionsAnswered: true,
+    aftercareReceived: true,
+    voluntary: true,
+  };
+  for (const patch of [
+    { signature: "Someone else" },
+    { voluntary: false },
+    { version: "old" },
+    { serviceId: "cliniccare-chemical-peeling" },
+    { area: "" },
+  ]) {
+    await day({ treatmentConsents: [{ ...signed, ...patch }] }).expect(400);
+  }
+  await day({ treatmentConsents: [signed, signed] }).expect(400);
+  assert.equal(
+    (await getConsultation(f.store, id))?.dayOfChecks?.length ?? 0,
+    0,
+  );
+  await day({ treatmentConsents: [signed] }).expect(200);
+  const privateRecord = (await getConsultation(f.store, id))!.dayOfChecks![0];
+  assert.equal(privateRecord.checkedBy, "owner");
+  assert.equal(privateRecord.treatmentConsents![0].method, "online");
+  assert.match(
+    privateRecord.treatmentConsents![0].informationSnapshot!,
+    /pinpoint bleeding/,
+  );
+  const encrypted = f.store.db
+    .prepare("SELECT data FROM consultations WHERE record_id=?")
+    .get(id) as { data: string };
+  assert.equal(encrypted.data.includes("Fixture Guest 1"), false);
+  const receipt = await request(f.app)
+    .get(`/api/receipts/${created.body.receiptToken}`)
+    .expect(200);
+  assert.equal(
+    JSON.stringify(receipt.body).includes("informationSnapshot"),
+    false,
+  );
+  assert.equal(JSON.stringify(receipt.body).includes("Fixture Guest 1"), false);
+});
+
+test("signed paper consent is supported for chemical peeling without fabricating an electronic signature", async () => {
+  const f = setup();
+  const created = await f
+    .submit(body(["cliniccare-chemical-peeling"]))
+    .expect(201);
+  const id = created.body.receipt.id;
+  const cookie = await f.login();
+  await f.review(id, cookie).expect(200);
+  f.store.save({
+    ...f.store.get(id)!,
+    date: londonDate(),
+    status: "confirmed",
+    paidPence: 3000,
+    paymentStatus: "paid",
+  });
+  const signed = {
+    serviceId: "cliniccare-chemical-peeling",
+    version: TREATMENT_CONSENT_VERSION,
+    participantName: "Fixture Guest 1",
+    method: "paper",
+    area: "Face",
+    deviceOrPeel: "Exact fixture peel and strength",
+    products: "Recorded on signed form",
+    individualAdvice:
+      "Skin-specific risks, alternatives and written aftercare explained",
+    reference: "Private record TEST-01",
+    paperConsentWitnessed: true,
+  };
+  const day = (entry: object) =>
+    f
+      .post(`/owner/records/${id}/consultation/day-of-check`)
+      .set("Cookie", cookie)
+      .send({
+        healthChangesReviewed: true,
+        treatmentConsentObtained: true,
+        treatmentConsents: [entry],
+      });
+  await day({ ...signed, reference: "" }).expect(400);
+  await day({ ...signed, paperConsentWitnessed: false }).expect(400);
+  await day(signed).expect(200);
+  const saved = (await getConsultation(f.store, id))!.dayOfChecks![0]
+    .treatmentConsents![0];
+  assert.equal(saved.method, "paper");
+  assert.equal("signature" in saved, false);
 });
