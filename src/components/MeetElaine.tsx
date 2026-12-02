@@ -11,7 +11,7 @@ export function MeetElaine() {
         <figure className="mx-auto w-full max-w-md lg:max-w-none">
           <div className="home-portrait overflow-hidden rounded-[1.5rem] border border-[#D6C3A3]/60 bg-[#FAF7F1] shadow-sm">
             <img
-              src="/images/about/elaine-elysian-beauty-spa.jpg"
+              src="/images/about/elaine-elysian-beauty-spa-soft.jpg"
               alt="Elaine of Elysian Beauty Spa"
               width={1086}
               height={1448}
