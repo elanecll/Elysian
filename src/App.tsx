@@ -8,6 +8,7 @@ import { Navbar } from "./components/Navbar";
 import { HeroBanner } from "./components/HeroBanner";
 import { WeeklySpecial } from "./components/WeeklySpecial";
 import { ChristmasPromotion } from "./components/ChristmasPromotion";
+import { MeetElaine } from "./components/MeetElaine";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { HotStoneBodyMassageSection } from "./components/HotStoneBodyMassageSection";
 import { ExperienceSection } from "./components/ExperienceSection";
@@ -317,6 +318,8 @@ export default function App() {
               <ChristmasPromotion
                 onChooseFacial={() => handleNavigate("treatments", "facial")}
               />
+
+              <MeetElaine />
 
               {/* 3 Pillars Deep Dive: Facial Aesthetics, Body Massage, Hot Stone Therapy */}
               <ServiceHighlights
