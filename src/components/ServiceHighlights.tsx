@@ -98,14 +98,14 @@ export const ServiceHighlights: React.FC<ServiceHighlightsProps> = ({ onSelectSe
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
-              className="group bg-white rounded-2xl p-7 lg:p-8 border border-[#D6C3A3]/40 hover:border-[#806035]/60 shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between relative overflow-hidden"
+              className="home-service-card group bg-white rounded-2xl p-7 lg:p-8 border border-[#D6C3A3]/40 hover:border-[#806035]/60 shadow-xs hover:shadow-xl transition-all duration-500 flex flex-col justify-between relative overflow-hidden"
             >
               {/* Subtle top rose gradient highlight */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#E6D6BA] via-[#806035] to-[#E6D6BA] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               <div>
                 {/* Header Icon + Badge */}
-                <div className="flex items-center justify-between mb-6">
+                <div className="home-service-card-header flex items-center justify-between mb-6">
                   <div className="p-1 rounded-full text-[#806035] transition-transform duration-300 group-hover:scale-110">
                     {pillar.icon}
                   </div>
@@ -123,7 +123,7 @@ export const ServiceHighlights: React.FC<ServiceHighlightsProps> = ({ onSelectSe
                 </p>
 
                 {/* Duration & Price Row */}
-                <div className="flex items-center gap-4 py-2 px-3 rounded-lg bg-[#F5F0E7] text-xs text-[#5D4933] mb-5 font-sans-clean">
+                <div className="home-service-facts flex items-center gap-4 py-2 px-3 rounded-lg bg-[#F5F0E7] text-xs text-[#5D4933] mb-5 font-sans-clean">
                   <span className="flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5 text-[#806035]" />
                     {pillar.duration}
@@ -154,7 +154,7 @@ export const ServiceHighlights: React.FC<ServiceHighlightsProps> = ({ onSelectSe
               <button
                 id={`book-${pillar.categoryKey}-btn`}
                 onClick={() => onSelectService(pillar.id)}
-                className="w-full mt-auto py-3 px-4 rounded-xl bg-[#F1EADC] hover:bg-[#806035] text-[#806035] hover:text-white font-medium text-xs tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 border border-[#806035]/30 hover:border-[#806035] cursor-pointer shadow-2xs hover:shadow-md"
+                className="home-primary-button w-full mt-auto py-3 px-4 rounded-xl bg-[#F1EADC] hover:bg-[#806035] text-[#806035] hover:text-white font-medium text-xs tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 border border-[#806035]/30 hover:border-[#806035] cursor-pointer shadow-2xs hover:shadow-md"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Reserve This Ritual</span>

@@ -55,7 +55,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
 
           {/* Feature Mini Cards: Heated Volcanic Basalt & Therapeutic Massage */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#D6C3A3]/40 shadow-xs hover:border-[#806035]/60 transition-colors">
+            <div className="home-feature-card bg-white p-5 sm:p-6 rounded-2xl border border-[#D6C3A3]/40 shadow-xs hover:border-[#806035]/60 transition-colors">
               <div className="flex items-center gap-3 mb-2.5">
                 <div className="p-2 rounded-xl bg-[#F1EADC] text-[#806035]">
                   <HotStoneIcon className="w-5 h-5 text-[#806035]" />
@@ -69,7 +69,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
               </p>
             </div>
 
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#D6C3A3]/40 shadow-xs hover:border-[#806035]/60 transition-colors">
+            <div className="home-feature-card bg-white p-5 sm:p-6 rounded-2xl border border-[#D6C3A3]/40 shadow-xs hover:border-[#806035]/60 transition-colors">
               <div className="flex items-center gap-3 mb-2.5">
                 <div className="p-2 rounded-xl bg-[#F1EADC] text-[#806035]">
                   <LotusIcon className="w-5 h-5 text-[#806035]" />
@@ -92,7 +92,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#D6C3A3]/50 group bg-white">
+            <div className="home-feature-photo relative rounded-3xl overflow-hidden shadow-2xl border border-[#D6C3A3]/50 group bg-white">
               {/* Exact Mockup Image */}
               <img
                 id="mockup-showcase-image"
@@ -119,7 +119,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
             </div>
 
             {/* Floating Decorative Badge */}
-            <div className="hidden sm:flex absolute -bottom-4 -right-4 z-20 bg-white/95 backdrop-blur-md py-3 px-5 rounded-2xl border border-[#D6C3A3] shadow-lg items-center gap-3">
+            <div className="home-feature-badge hidden sm:flex absolute -bottom-4 -right-4 z-20 bg-white/95 backdrop-blur-md py-3 px-5 rounded-2xl border border-[#D6C3A3] shadow-lg items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#F1EADC] flex items-center justify-center text-[#806035] border border-[#806035]/30">
                 <HotStoneIcon className="w-5 h-5 text-[#806035]" />
               </div>
@@ -131,7 +131,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
           </motion.div>
 
           {/* Inclusions & Booking Trigger Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#F4EFE5] border border-[#E4D5BA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="home-feature-booking p-5 sm:p-6 rounded-2xl bg-[#F4EFE5] border border-[#E4D5BA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold text-[#806035] uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4" />
@@ -145,7 +145,7 @@ export const HotStoneBodyMassageSection: React.FC<HotStoneBodyMassageSectionProp
             <button
               id="book-mockup-section-btn"
               onClick={() => onOpenBooking('elysian-glow-4in1')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#806035] hover:bg-[#684B2A] text-white font-medium text-xs tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
+              className="home-primary-button inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#806035] hover:bg-[#684B2A] text-white font-medium text-xs tracking-widest uppercase transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Reserve Ritual</span>

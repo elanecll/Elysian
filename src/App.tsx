@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import "./homeTheme.css";
 import { Navbar } from "./components/Navbar";
 import { HeroBanner } from "./components/HeroBanner";
 import { WeeklySpecial } from "./components/WeeklySpecial";
@@ -279,7 +280,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F1] text-[#493A2D] flex flex-col selection:bg-[#D6C3A3] selection:text-[#493A2D]">
+    <div className={`min-h-screen bg-[#FAF7F1] text-[#493A2D] flex flex-col selection:bg-[#D6C3A3] selection:text-[#493A2D] ${currentPage === "home" ? "elysian-home" : ""}`}>
 
       {/* Header Navigation with Multi-Page Tabs */}
       <Navbar
@@ -330,9 +331,9 @@ export default function App() {
               <HotStoneBodyMassageSection onOpenBooking={handleOpenBooking} />
 
               {/* Quick Sanctuary Experience Teaser */}
-              <section className="py-16 bg-[#F4EFE6] border-y border-[#D6C3A3]/30">
+              <section className="home-promise py-16 bg-[#F4EFE6] border-y border-[#D6C3A3]/30">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-                  <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#D6C3A3]/50 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+                  <div className="home-promise-card bg-white rounded-3xl p-8 sm:p-12 border border-[#D6C3A3]/50 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
                     <div className="max-w-2xl text-center lg:text-left">
                       <span className="text-[11px] tracking-[0.3em] uppercase text-[#806035] font-semibold font-sans-clean">
                         THE ELYSIAN PROMISE
@@ -350,13 +351,13 @@ export default function App() {
                     <div className="flex flex-wrap items-center justify-center gap-3">
                       <button
                         onClick={() => handleNavigate("reviews")}
-                        className="px-6 py-3 rounded-full border border-[#806035]/50 hover:border-[#806035] text-[#493A2D] hover:text-[#806035] bg-[#FAF7F1] font-medium text-xs tracking-widest uppercase transition-all cursor-pointer"
+                        className="home-secondary-button px-6 py-3 rounded-full border border-[#806035]/50 hover:border-[#806035] text-[#493A2D] hover:text-[#806035] bg-[#FAF7F1] font-medium text-xs tracking-widest uppercase transition-all cursor-pointer"
                       >
                         Our Philosophy
                       </button>
                       <button
                         onClick={() => handleNavigate("treatments")}
-                        className="px-6 py-3 rounded-full bg-[#806035] hover:bg-[#684B2A] text-white font-medium text-xs tracking-widest uppercase transition-all shadow-md hover:shadow-lg cursor-pointer flex items-center gap-2"
+                        className="home-primary-button px-6 py-3 rounded-full bg-[#806035] hover:bg-[#684B2A] text-white font-medium text-xs tracking-widest uppercase transition-all shadow-md hover:shadow-lg cursor-pointer flex items-center gap-2"
                       >
                         <span>View Treatment Menu</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -367,7 +368,7 @@ export default function App() {
               </section>
 
               {/* Quick Reviews Preview Bar */}
-              <section className="py-14 bg-[#FAF7F1]">
+              <section className="home-review-preview py-14 bg-[#FAF7F1]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F1EADC] text-[#806035] text-xs font-semibold uppercase tracking-wider mb-4 border border-[#806035]/20">
                     <Star className="w-3.5 h-3.5 fill-current" />
@@ -383,7 +384,7 @@ export default function App() {
                   </p>
                   <button
                     onClick={() => handleNavigate("reviews")}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#806035] hover:text-[#6E4F2B] font-bold uppercase tracking-widest cursor-pointer underline underline-offset-4"
+                    className="home-review-link inline-flex items-center gap-1.5 text-xs text-[#806035] hover:text-[#6E4F2B] font-bold uppercase tracking-widest cursor-pointer underline underline-offset-4"
                   >
                     <span>Read Guest Reviews</span>
                     <ArrowRight className="w-3.5 h-3.5" />

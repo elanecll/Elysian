@@ -5,11 +5,11 @@ export function MeetElaine() {
     <section
       id="meet-elaine"
       aria-labelledby="meet-elaine-title"
-      className="border-y border-[#D6C3A3]/30 bg-[#F4EFE5]/50 px-4 py-14 sm:px-6 lg:px-12 lg:py-20"
+      className="home-journey border-y border-[#D6C3A3]/30 bg-[#F4EFE5]/50 px-4 py-14 sm:px-6 lg:px-12 lg:py-20"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-9 sm:gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <figure className="mx-auto w-full max-w-md lg:max-w-none">
-          <div className="overflow-hidden rounded-[1.5rem] border border-[#D6C3A3]/60 bg-[#FAF7F1] shadow-sm">
+          <div className="home-portrait overflow-hidden rounded-[1.5rem] border border-[#D6C3A3]/60 bg-[#FAF7F1] shadow-sm">
             <img
               src="/images/about/elaine-elysian-beauty-spa.jpg"
               alt="Elaine of Elysian Beauty Spa"
@@ -25,7 +25,7 @@ export function MeetElaine() {
           </figcaption>
         </figure>
 
-        <div className="max-w-2xl">
+        <div className="home-journey-copy max-w-2xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#806035]">
             The heart behind Elysian
           </p>

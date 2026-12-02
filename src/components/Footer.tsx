@@ -16,11 +16,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenCRM }) => {
   };
 
   return (
-    <footer className="bg-[#332A20] text-[#E9DECA] pt-16 pb-12 border-t border-[#806035]/30 relative overflow-hidden">
+    <footer className="home-footer bg-[#332A20] text-[#E9DECA] pt-16 pb-12 border-t border-[#806035]/30 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         
         {/* Top Newsletter / Concierge section */}
-        <div className="bg-[#493C2C] rounded-2xl p-8 sm:p-10 border border-[#806035]/30 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="home-newsletter bg-[#493C2C] rounded-2xl p-8 sm:p-10 border border-[#806035]/30 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-md text-center lg:text-left">
             <span className="text-[10px] tracking-[0.3em] uppercase text-[#D6C3A3] font-semibold font-sans-clean">
               SANCTUARY PRIVILEGES

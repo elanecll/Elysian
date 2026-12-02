@@ -1,0 +1,410 @@
+/* Scoped to the homepage so treatment, shop and booking styles stay independent. */
+.elysian-home {
+  --home-ivory: #faf7f1;
+  --home-paper: #fffcf6;
+  --home-linen: #f1eade;
+  --home-ink: #493a2d;
+  --home-muted: #6c5946;
+  --home-bronze: #806035;
+  --home-line: #ddcfb8;
+  background: var(--home-ivory);
+  color: var(--home-ink);
+}
+.elysian-home > header {
+  background: var(--home-ivory);
+  border-color: var(--home-line);
+  box-shadow: none;
+}
+.elysian-home .elysian-home-hero-location {
+  font-size: 0.75rem;
+}
+.elysian-home .elysian-home-hero-description {
+  max-width: 380px;
+  font-size: 1rem;
+}
+.elysian-home .elysian-home-book {
+  background: var(--home-ivory);
+  border-color: var(--home-ivory);
+  border-radius: 999px;
+  color: var(--home-ink);
+  font-size: 0.875rem;
+  padding-inline: 26px;
+}
+.elysian-home .elysian-home-book:hover {
+  background: #e9dbc4;
+}
+.elysian-home .elysian-home-treatments {
+  font-size: 0.875rem;
+}
+.elysian-home :is(.home-primary-button, .home-secondary-button) {
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 14px 25px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  text-transform: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.elysian-home .home-primary-button {
+  background: var(--home-bronze);
+  border: 1px solid var(--home-bronze);
+  color: #fff;
+}
+.elysian-home .home-primary-button:hover {
+  background: #654925;
+  border-color: #654925;
+  box-shadow: none;
+}
+.elysian-home .home-secondary-button {
+  background: transparent;
+  border: 1px solid var(--home-bronze);
+  color: var(--home-bronze);
+}
+.elysian-home .home-secondary-button:hover {
+  background: var(--home-linen);
+}
+.elysian-home
+  :is(
+    .home-primary-button,
+    .home-secondary-button,
+    .home-review-link
+  ):focus-visible {
+  outline: 2px solid var(--home-bronze);
+  outline-offset: 5px;
+}
+.elysian-home :is(.home-primary-button, .home-review-link) .lucide-arrow-right {
+  display: none;
+}
+.elysian-home .home-christmas {
+  padding: clamp(48px, 6vw, 88px) 24px;
+  background: var(--home-ivory);
+}
+.elysian-home .home-christmas-card {
+  max-width: 1184px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: 24px;
+  background: var(--home-paper);
+}
+.elysian-home .home-christmas-copy {
+  align-self: center;
+  padding: clamp(30px, 4vw, 58px);
+}
+.elysian-home .home-christmas-eyebrow {
+  margin-bottom: 22px;
+  color: #7b342f;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.elysian-home .home-christmas h2 {
+  color: var(--home-ink);
+  font-size: clamp(2.75rem, 4.6vw, 4.2rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.elysian-home .home-christmas h2 em {
+  color: var(--home-bronze);
+}
+.elysian-home .home-christmas-offer {
+  margin-top: 24px;
+  max-width: 360px;
+  color: var(--home-ink);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.elysian-home .home-christmas-offer strong {
+  color: #7b342f;
+  font-weight: 600;
+}
+.elysian-home .home-christmas-description {
+  margin-top: 14px;
+  max-width: 410px;
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.elysian-home .home-christmas-dates {
+  margin-block: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--home-line);
+  color: var(--home-bronze);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  font-weight: 500;
+}
+.elysian-home .home-christmas-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.elysian-home .home-christmas-signoff {
+  margin-top: 20px;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--home-muted);
+}
+.elysian-home .home-christmas-photo {
+  min-width: 0;
+  background: #d9c6aa;
+}
+.elysian-home .home-christmas-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% center;
+}
+.elysian-home .home-journey {
+  background: var(--home-linen);
+  border-color: var(--home-line);
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.elysian-home .home-portrait {
+  border-radius: 24px;
+  border-color: #cdbb9e;
+  box-shadow: none;
+}
+.elysian-home .home-journey-copy h2,
+.elysian-home :is(#services, #hotstone-body-massage) h2,
+.elysian-home .home-promise h3,
+.elysian-home .home-review-preview h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--home-ink);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.elysian-home .home-journey-copy h2 {
+  font-size: clamp(2.5rem, 3.6vw, 3.4rem);
+}
+.elysian-home .home-journey-copy > div {
+  color: var(--home-muted);
+  line-height: 1.85;
+}
+.elysian-home .home-journey-copy blockquote {
+  border-color: #a48653;
+  color: var(--home-bronze);
+}
+.elysian-home :is(#services, #hotstone-body-massage) {
+  background: var(--home-ivory);
+  border-color: var(--home-line);
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.elysian-home :is(#services, #hotstone-body-massage) > .pointer-events-none {
+  display: none;
+}
+.elysian-home :is(#services, #hotstone-body-massage) .max-w-xs {
+  display: none;
+}
+.elysian-home :is(#services, #hotstone-body-massage) h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-top: 20px;
+}
+.elysian-home :is(.home-service-card, .home-feature-card) {
+  background: var(--home-paper);
+  border-color: var(--home-line);
+  border-radius: 24px;
+  box-shadow: none;
+}
+.elysian-home .home-service-card:hover {
+  box-shadow: 0 8px 24px #493a2d08;
+  border-color: #b7a181;
+}
+.elysian-home .home-service-card > .absolute {
+  display: none;
+}
+.elysian-home .home-service-card-header {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.elysian-home .home-service-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.elysian-home .home-service-card-header > span {
+  border: 0;
+  background: var(--home-linen);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.elysian-home .home-service-facts {
+  background: var(--home-linen);
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.elysian-home .home-service-card p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--home-muted);
+}
+.elysian-home .home-service-card h3 + p {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--home-bronze);
+}
+.elysian-home .home-service-card .space-y-2\.5 > div {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.elysian-home .home-feature-card h4 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+.elysian-home .home-feature-card p {
+  color: var(--home-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.elysian-home .home-feature-photo {
+  border-color: var(--home-line);
+  border-radius: 24px;
+  box-shadow: none;
+}
+.elysian-home .home-feature-badge {
+  background: var(--home-paper);
+  border-color: var(--home-line);
+  box-shadow: 0 4px 16px #493a2d08;
+}
+.elysian-home .home-feature-booking {
+  background: var(--home-linen);
+  border-color: var(--home-line);
+}
+.elysian-home .home-promise {
+  background: var(--home-linen);
+  border-color: var(--home-line);
+}
+.elysian-home .home-promise-card {
+  background: transparent;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.elysian-home .home-promise-card > div:last-child {
+  flex-shrink: 0;
+}
+.elysian-home .home-promise-card p {
+  font-size: 1.125rem;
+}
+.elysian-home .home-review-preview {
+  padding-block: 72px;
+  background: var(--home-ivory);
+}
+.elysian-home .home-review-preview h3 {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  margin-block: 16px;
+}
+.elysian-home .home-review-preview p {
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+.elysian-home .home-review-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 12px 24px;
+  color: var(--home-bronze);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+.elysian-home .home-review-link:hover {
+  background: var(--home-linen);
+}
+.elysian-home .home-footer {
+  background: #332a20;
+  border-color: #776049;
+}
+.elysian-home .home-newsletter {
+  background: #3e3226;
+  border-color: #66533d;
+  border-radius: 24px;
+}
+.elysian-home .home-newsletter input {
+  background: #332a20;
+  border-color: #8c7659;
+  min-width: 0;
+}
+.elysian-home .home-newsletter button {
+  background: #d6c3a3;
+  color: #332a20;
+  box-shadow: none;
+}
+.elysian-home .home-newsletter button:hover {
+  background: #e9dbc4;
+}
+.elysian-home .home-newsletter p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@media (max-width: 767px) {
+  .elysian-home .home-christmas {
+    padding: 40px 20px;
+  }
+  .elysian-home .home-christmas-card {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+  .elysian-home .home-christmas-copy {
+    padding: 32px 26px;
+  }
+  .elysian-home .home-christmas h2 {
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
+  }
+  .elysian-home .home-christmas-dates time {
+    white-space: nowrap;
+  }
+  .elysian-home .home-christmas-photo {
+    aspect-ratio: 1.25;
+  }
+  .elysian-home .home-christmas-button {
+    width: 100%;
+  }
+  .elysian-home .elysian-home-hero-location {
+    font-size: 0.6875rem;
+  }
+  .elysian-home .elysian-home-hero-description {
+    font-size: 0.9375rem;
+  }
+  .elysian-home .elysian-home-hero-actions {
+    gap: 16px;
+  }
+  .elysian-home .elysian-home-book,
+  .elysian-home .elysian-home-treatments {
+    font-size: 0.8125rem;
+  }
+  .elysian-home .home-promise-card {
+    padding-block: 0;
+  }
+  .elysian-home .home-feature-booking button {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elysian-home :is(.home-primary-button, .home-secondary-button) {
+    transition: none;
+  }
+}
