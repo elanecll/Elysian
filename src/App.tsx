@@ -7,6 +7,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Navbar } from "./components/Navbar";
 import { HeroBanner } from "./components/HeroBanner";
 import { WeeklySpecial } from "./components/WeeklySpecial";
+import { ChristmasPromotion } from "./components/ChristmasPromotion";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { HotStoneBodyMassageSection } from "./components/HotStoneBodyMassageSection";
 import { ExperienceSection } from "./components/ExperienceSection";
@@ -312,6 +313,10 @@ export default function App() {
               />
 
               <WeeklySpecial onBook={handleOpenBooking} />
+
+              <ChristmasPromotion
+                onChooseFacial={() => handleNavigate("treatments", "facial")}
+              />
 
               {/* 3 Pillars Deep Dive: Facial Aesthetics, Body Massage, Hot Stone Therapy */}
               <ServiceHighlights
