@@ -49,10 +49,10 @@ export function ChristmasPromotion({
         </div>
         <div className="home-christmas-photo">
           <img
-            src="/images/promotions/elysian-christmas-gift-editorial-2026.jpg"
-            alt="An ivory Christmas gift with a velvet ribbon, fir sprig and gold ornament"
-            width={1254}
-            height={1254}
+            src="/images/promotions/elysian-christmas-tree-2026.jpg"
+            alt="A warmly lit Elysian Beauty Spa Christmas scene with an illuminated sign, decorated tree and gifts"
+            width={1087}
+            height={1447}
             loading="lazy"
             decoding="async"
           />
