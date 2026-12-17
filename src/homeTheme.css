@@ -7,6 +7,8 @@
   --home-muted: #6c5946;
   --home-bronze: #806035;
   --home-line: #ddcfb8;
+  --home-content-width: 1280px;
+  --home-section-gutter: clamp(20px, 4vw, 48px);
   background: var(--home-ivory);
   color: var(--home-ink);
 }
@@ -81,14 +83,14 @@
   display: none;
 }
 .elysian-home .home-christmas {
-  padding: clamp(48px, 6vw, 88px) 24px;
+  padding: clamp(48px, 6vw, 88px) var(--home-section-gutter);
   background: var(--home-ivory);
 }
 .elysian-home .home-christmas-card {
-  max-width: 1184px;
+  max-width: var(--home-content-width);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
   align-items: stretch;
   overflow: hidden;
   border: 1px solid var(--home-line);
@@ -97,20 +99,20 @@
 }
 .elysian-home .home-christmas-copy {
   align-self: center;
-  padding: clamp(30px, 4vw, 58px);
+  padding: clamp(32px, 4vw, 56px);
 }
 .elysian-home .home-christmas-eyebrow {
   margin-bottom: 22px;
   color: #7b342f;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 .elysian-home .home-christmas h2 {
   color: var(--home-ink);
-  font-size: clamp(2.75rem, 4.6vw, 4.2rem);
-  line-height: 1.05;
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  line-height: 1.12;
   font-weight: 400;
   letter-spacing: -0.025em;
 }
@@ -119,9 +121,9 @@
 }
 .elysian-home .home-christmas-offer {
   margin-top: 24px;
-  max-width: 360px;
+  max-width: none;
   color: var(--home-ink);
-  font-size: 1.125rem;
+  font-size: 1.375rem;
   line-height: 1.65;
 }
 .elysian-home .home-christmas-offer strong {
@@ -130,17 +132,17 @@
 }
 .elysian-home .home-christmas-description {
   margin-top: 14px;
-  max-width: 410px;
-  color: var(--home-muted);
-  font-size: 1rem;
-  line-height: 1.8;
+  max-width: none;
+  color: #5c4937;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.75;
 }
 .elysian-home .home-christmas-dates {
   margin-block: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--home-line);
   color: var(--home-bronze);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.8;
   font-weight: 500;
 }
@@ -148,10 +150,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 1rem;
+  min-height: 52px;
 }
 .elysian-home .home-christmas-signoff {
   margin-top: 20px;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-style: italic;
   line-height: 1.5;
   color: var(--home-muted);
@@ -172,6 +176,28 @@
   background: var(--home-linen);
   border-color: var(--home-line);
   padding-block: clamp(56px, 6vw, 88px);
+  padding-inline: var(--home-section-gutter);
+}
+.elysian-home .home-journey-layout {
+  max-width: var(--home-content-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 47% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 4.5vw, 64px);
+}
+.elysian-home .home-journey-figure {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.elysian-home .home-journey-figure figcaption {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.elysian-home .home-journey-copy > p:first-child {
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 .elysian-home .home-portrait {
   border-radius: 24px;
@@ -189,15 +215,22 @@
   line-height: 1.15;
 }
 .elysian-home .home-journey-copy h2 {
-  font-size: clamp(2.5rem, 3.6vw, 3.4rem);
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  line-height: 1.12;
 }
 .elysian-home .home-journey-copy > div {
-  color: var(--home-muted);
-  line-height: 1.85;
+  color: #5c4937;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.75;
+}
+.elysian-home .home-journey-copy > div > p + p {
+  margin-top: 20px;
 }
 .elysian-home .home-journey-copy blockquote {
   border-color: #a48653;
   color: var(--home-bronze);
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  line-height: 1.5;
 }
 .elysian-home :is(#services, #hotstone-body-massage) {
   background: var(--home-ivory);
@@ -361,6 +394,20 @@
   font-size: 1rem;
   line-height: 1.65;
 }
+@media (max-width: 1199px) {
+  .elysian-home .home-christmas-card,
+  .elysian-home .home-journey-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .elysian-home .home-christmas-photo img {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .elysian-home .home-journey-figure {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
 @media (max-width: 767px) {
   .elysian-home .home-christmas {
     padding: 40px 20px;
@@ -373,7 +420,13 @@
     padding: 32px 26px;
   }
   .elysian-home .home-christmas h2 {
-    font-size: clamp(2.5rem, 11vw, 3.25rem);
+    font-size: clamp(2.5rem, 10.5vw, 3rem);
+  }
+  .elysian-home .home-journey-copy h2 {
+    font-size: clamp(2.5rem, 10.5vw, 3rem);
+  }
+  .elysian-home .home-christmas-offer {
+    font-size: 1.25rem;
   }
   .elysian-home .home-christmas-dates time {
     white-space: nowrap;
